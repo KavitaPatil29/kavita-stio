@@ -34,6 +34,13 @@
       {% content_for 'blocks' %}
     </div>
   </announcement-bar-component>
+
+  {% if section.settings.show_find_store and section.settings.find_store_link != blank %}
+    <a href="{{ section.settings.find_store_link }}" class="announcement-bar__find-store">
+      {{ 'frame.svg' | inline_asset_content }}
+      <span>{{ section.settings.find_store_text }}</span>
+    </a>
+  {% endif %}
 </aside>
 
 {% stylesheet %}
@@ -119,6 +126,54 @@
     position: absolute;
     inset: 0;
   }
+
+  .announcement-bar {
+    position: relative;
+  }
+
+  .announcement-bar__text a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .announcement-bar__find-store {
+    display: none;
+    color: var(--color-foreground);
+    text-decoration: none;
+    font-size: 1rem;
+    white-space: nowrap;
+
+    @media screen and (min-width: 750px) {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .announcement-bar__find-store svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .announcement-bar__slide .custom-font-size {
+      --font-size: 0.75rem !important;
+    }
+
+    .announcement-bar__slide.custom-font-size {
+      --font-size: 0.75rem !important;
+    }
+
+    .announcement-bar__text a {
+      letter-spacing: 1.8px;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -141,6 +196,27 @@
       "max": 10,
       "default": 5,
       "unit": "sec"
+    },
+    {
+      "type": "header",
+      "content": "Find a Store"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_find_store",
+      "label": "Show find a store link",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "find_store_text",
+      "label": "Link text",
+      "default": "Find a Store"
+    },
+    {
+      "type": "url",
+      "id": "find_store_link",
+      "label": "Link"
     },
     {
       "type": "header",
