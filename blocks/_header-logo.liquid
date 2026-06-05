@@ -50,17 +50,16 @@
   %}
 
   <span
-    class="header-logo__image-container header-logo__image-container--original"
+    class="header-logo__image-container header-logo__image-container--original header-logo__image-container--desktop"
     data-testid="header-logo"
   >
-    {% render 'image',
-      image: settings.logo,
-      class: 'header-logo__image',
-      height: settings.logo_height,
-      alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
-      style: logo_style
-    %}
+    {{ 'stio-logo-2.svg' | inline_asset_content }}
+  </span>
+  <span
+    class="header-logo__image-container header-logo__image-container--original header-logo__image-container--mobile"
+    data-testid="header-logo-mobile"
+  >
+    {{ 'stio-logo.svg' | inline_asset_content }}
   </span>
 
   {% if use_inverse_logo %}
@@ -135,6 +134,36 @@
 
   .header-logo__image-container--inverse {
     display: var(--header-logo-inverse-display, none);
+  }
+
+  .header-logo__image-container--desktop {
+    display: none;
+  }
+
+  .header-logo__image-container--mobile {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-logo__image-container--mobile svg {
+    width: 79px;
+    height: 28px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .header-logo__image-container--desktop {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo__image-container--mobile {
+      display: none;
+    }
+
+    .header-logo__image-container--desktop svg {
+      width: 105px;
+      height: 37px;
+    }
   }
 {% endstylesheet %}
 

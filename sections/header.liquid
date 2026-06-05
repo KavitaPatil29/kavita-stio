@@ -1111,6 +1111,33 @@
     font-family: var(--menu-localization-font);
     font-size: var(--menu-localization-font-size);
   }
+
+  /* Stio: header padding overrides per Figma (12px block / 32px inline) */
+  @media screen and (min-width: 750px) {
+    .header {
+      --header-padding: 12px;
+    }
+
+    .header__columns {
+      padding-inline: 32px;
+    }
+
+    .header__column--right {
+      gap: 24px;
+    }
+
+    .header__column--right header-actions {
+      margin-inline-start: 0;
+    }
+  }
+
+  /* Stio: mobile header — white bg + shadow per Figma */
+  @media screen and (max-width: 749px) {
+    .header {
+      background-color: #ffffff;
+      box-shadow: 0 10px 15px rgba(130, 130, 130, 0.09);
+    }
+  }
 {% endstylesheet %}
 
 {% unless request.design_mode %}
